@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuentes de Poder - TechGamer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <span class="icon">⚡</span>
+                    <h1>TechGamer</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="gabinetes.html">Gabinetes</a></li>
+                    <li><a href="procesadores.html">Procesadores</a></li>
+                    <li><a href="memorias.html">Memoria RAM</a></li>
+                    <li><a href="tarjetas-graficas.html">Tarjetas Gráficas</a></li>
+                    <li><a href="fuentes.html" class="active">Fuentes de Poder</a></li>
+                </ul>
+                <div class="cart-icon">
+                    <span>🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de Página -->
+    <div class="page-header">
+        <h1>Fuentes de Poder Gaming</h1>
+        <p>80 Plus Gold y Platinum - Eficiencia y confiabilidad garantizada</p>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <div class="page-content">
+            <!-- Filtros -->
+            <aside class="filters">
+                <h3>Filtros</h3>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" name="precio" value="0-70" onchange="aplicarFiltros()"> 
+                        Menos de $70
+                    </label>
+                    <label>
+                        <input type="checkbox" name="precio" value="70-120" onchange="aplicarFiltros()"> 
+                        $70 - $120
+                    </label>
+                    <label>
+                        <input type="checkbox" name="precio" value="120-200" onchange="aplicarFiltros()"> 
+                        $120 - $200
+                    </label>
+                    <label>
+                        <input type="checkbox" name="precio" value="200+" onchange="aplicarFiltros()"> 
+                        Más de $200
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" name="certificacion" value="80-plus-gold" onchange="aplicarFiltros()"> 
+                        80 Plus Gold
+                    </label>
+                    <label>
+                        <input type="checkbox" name="certificacion" value="80-plus-platinum" onchange="aplicarFiltros()"> 
+                        80 Plus Platinum
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" name="potencia" value="600w" onchange="aplicarFiltros()"> 
+                        600W
+                    </label>
+                    <label>
+                        <input type="checkbox" name="potencia" value="750w" onchange="aplicarFiltros()"> 
+                        750W
+                    </label>
+                    <label>
+                        <input type="checkbox" name="potencia" value="850w" onchange="aplicarFiltros()"> 
+                        850W
+                    </label>
+                    <label>
+                        <input type="checkbox" name="potencia" value="1000w" onchange="aplicarFiltros()"> 
+                        1000W+
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Productos -->
+            <main class="productos-section">
+                <div class="productos-grid" id="fuentes-grid">
+                    <!-- Se llena con JavaScript -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechGamer</h3>
+                    <p>Tu tienda de confianza para componentes PC gamer</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="gabinetes.html">Gabinetes</a></li>
+                        <li><a href="procesadores.html">Procesadores</a></li>
+                        <li><a href="memorias.html">Memorias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Garantía</a></li>
+                        <li><a href="#">Envíos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: info@techgamer.com</p>
+                    <p>Teléfono: +34 900 123 456</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechGamer. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Carrito -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tu Carrito de Compras</h2>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items"></div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total: </span>
+                    <span id="total-price">$0.00</span>
+                </div>
+                <button class="btn-primary" onclick="checkout()">Comprar Ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        cargarProductosPorCategoria('fuentes', 'fuentes-grid');
+    </script>
+</body>
+</html>

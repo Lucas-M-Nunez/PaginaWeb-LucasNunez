@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGamer - Tienda de Componentes PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <span class="icon">⚡</span>
+                    <h1>TechGamer</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="gabinetes.html">Gabinetes</a></li>
+                    <li><a href="procesadores.html">Procesadores</a></li>
+                    <li><a href="memorias.html">Memoria RAM</a></li>
+                    <li><a href="tarjetas-graficas.html">Tarjetas Gráficas</a></li>
+                    <li><a href="fuentes.html">Fuentes de Poder</a></li>
+                </ul>
+                <div class="cart-icon">
+                    <span>🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Construye tu PC Gamer Perfecto</h2>
+            <p>Componentes de calidad con los mejores precios</p>
+            <button class="btn-primary" onclick="document.querySelector('.productos').scrollIntoView({behavior: 'smooth'})">
+                Explorar Productos
+            </button>
+        </div>
+        <div class="hero-animation">
+            <div class="cube"></div>
+            <div class="sphere"></div>
+        </div>
+    </section>
+
+    <!-- Categorías Destacadas -->
+    <section class="destacados">
+        <div class="container">
+            <h2>Categorías Destacadas</h2>
+            <div class="categorias-grid">
+                <div class="categoria-card">
+                    <div class="categoria-icon">🖥️</div>
+                    <h3>Gabinetes</h3>
+                    <p>Diseños RGB y refrigeración avanzada</p>
+                    <a href="gabinetes.html" class="btn-secondary">Ver más</a>
+                </div>
+                <div class="categoria-card">
+                    <div class="categoria-icon">⚙️</div>
+                    <h3>Procesadores</h3>
+                    <p>Intel y AMD última generación</p>
+                    <a href="procesadores.html" class="btn-secondary">Ver más</a>
+                </div>
+                <div class="categoria-card">
+                    <div class="categoria-icon">💾</div>
+                    <h3>Memoria RAM</h3>
+                    <p>DDR5 y DDR4 Alta velocidad</p>
+                    <a href="memorias.html" class="btn-secondary">Ver más</a>
+                </div>
+                <div class="categoria-card">
+                    <div class="categoria-icon">🎮</div>
+                    <h3>Tarjetas Gráficas</h3>
+                    <p>NVIDIA RTX & AMD Radeon</p>
+                    <a href="tarjetas-graficas.html" class="btn-secondary">Ver más</a>
+                </div>
+                <div class="categoria-card">
+                    <div class="categoria-icon">⚡</div>
+                    <h3>Fuentes de Poder</h3>
+                    <p>Certificadas 80 Plus Gold</p>
+                    <a href="fuentes.html" class="btn-secondary">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="productos" id="productos">
+        <div class="container">
+            <h2>Productos en Oferta</h2>
+            <div class="productos-grid" id="productos-destacados">
+                <!-- Se llena con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Suscríbete a Nuestro Newsletter</h2>
+            <p>Recibe ofertas exclusivas y actualizaciones de productos</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" placeholder="Tu email" required>
+                <button type="submit" class="btn-primary">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechGamer</h3>
+                    <p>Tu tienda de confianza para componentes PC gamer</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Garantía</a></li>
+                        <li><a href="#">Envíos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: info@techgamer.com</p>
+                    <p>Teléfono: +34 900 123 456</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechGamer. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Carrito -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tu Carrito de Compras</h2>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items"></div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total: </span>
+                    <span id="total-price">$0.00</span>
+                </div>
+                <button class="btn-primary" onclick="checkout()">Comprar Ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
